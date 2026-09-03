@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# KambaNexus source and generated data
+data/*.xlsx
+data/*.csv
