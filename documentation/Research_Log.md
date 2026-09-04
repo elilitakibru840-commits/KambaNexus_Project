@@ -541,3 +541,45 @@ Evidence / Source Trace
 The objective is to generate answers grounded in retrieved Kambaatissa language and cultural evidence rather than relying only on the language model's internal knowledge.
 
 **Workflow:** Do → Test → Document → Commit → Next
+
+## September 4, 2026 — Evidence-Grounded RAG Experiment
+
+### Objective
+Evaluate whether KambaNexus verified relationships can improve
+evidence-grounded answer generation compared with semantic-only RAG.
+
+### Test Question
+What cultural story contains ciila?
+
+### Semantic-Only RAG Result
+The semantic-only RAG system did not correctly identify the cultural
+story containing ciila. The generated answer stated that the available
+evidence was insufficient.
+
+### Nexus-Grounded RAG Result
+The Nexus-grounded RAG system correctly identified:
+
+Lamita Amaakkataa Lamessa Ciillataa (STORY_003)
+
+The answer was supported by the verified relationship:
+
+ciila --USED_IN--> STORY_003
+
+### Validation
+The generated Nexus-grounded answer passed all validation checks:
+- ciila was present in the answer.
+- The correct cultural story title was present.
+- A direct answer was provided.
+
+### Finding
+For this test case, verified Nexus relationship evidence enabled the
+RAG system to produce a supported answer after semantic-only RAG failed
+to identify the required story.
+
+### Limitation
+This experiment uses a small knowledge base and a single test question.
+Therefore, the result is a proof of concept and does not establish
+general superiority of Nexus-grounded RAG over semantic-only RAG.
+
+### Artifact
+KambaNexus_RAG_Experiment_Result.json
