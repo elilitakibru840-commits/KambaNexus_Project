@@ -324,3 +324,220 @@ The next experiment is semantic vector retrieval. A multilingual sentence-embedd
 The semantic retrieval experiment will use the same Knowledge Layer and, where possible, the same evaluation queries to enable a fair comparison.
 
 **Workflow:** Do → Test → Document → Commit → Next
+
+## September 4, 2026 — Relationship, Evidence, and Nexus Retrieval
+
+### Task
+
+Investigate whether explicit relationships and evidence metadata can improve retrieval across heterogeneous Kambaatissa language and cultural resources.
+
+### Relationship Analysis
+
+The current Knowledge Layer contains 42 records:
+
+- 15 complete Kambaatissa word records
+- 3 cultural story records
+- 24 Kambaatissa proverb records
+
+The existing relationship distribution was:
+
+| Relationship | Records |
+| ------------ | ------: |
+| HAS_MEANING  |      39 |
+| DESCRIBES    |       3 |
+
+The experiment showed that the existing relationships mainly represented individual resource records. Therefore, a separate cross-resource relationship discovery process was implemented.
+
+### Cross-Resource Relationship Discovery
+
+Kambaatissa word records were searched against cultural story content using exact word matching.
+
+One candidate cross-resource relationship was identified:
+
+```text
+WORD_WD_004
+ciila
+        ↓
+STORY_003
+Lamita Amaakkataa Lamessa Ciillataa
+```
+
+The candidate was inspected against the original story content.
+
+The word `ciila` was confirmed to occur in the content of `STORY_003`.
+
+Therefore, the relationship was recorded as:
+
+```text
+ciila --USED_IN--> Lamita Amaakkataa Lamessa Ciillataa
+```
+
+Evidence:
+
+```text
+ciila appears in the story text
+```
+
+Evidence location:
+
+```text
+STORY_003 story content
+```
+
+Verification status:
+
+```text
+Verified from source text
+```
+
+### Nexus Graph
+
+A directed NetworkX graph was constructed using the Knowledge Layer records and the verified cross-resource relationship.
+
+Current graph:
+
+- Nodes: **42**
+- Verified cross-resource edges: **1**
+
+The graph represents the first proof-of-concept Nexus connection between a lexical resource and a cultural story.
+
+### Graph-Based Retrieval
+
+A graph-based retrieval method was implemented to follow verified relationships from semantically retrieved records.
+
+Two proof-of-concept queries were tested:
+
+1. **What does the word ciila mean?**
+2. **What cultural story contains ciila?**
+
+The graph-based retrieval experiment produced:
+
+| Metric           |      Result |
+| ---------------- | ----------: |
+| Mean Precision@5 |  **20.00%** |
+| Mean Recall@5    | **100.00%** |
+
+Because the evaluation contains only two queries and one verified cross-resource relationship, this result is treated as a proof of concept rather than a general performance benchmark.
+
+### Nexus Hybrid Retrieval
+
+A Nexus Hybrid retrieval method was implemented by combining semantic similarity with verified Nexus relationships.
+
+The experimental Nexus relationship score was set to **0.20**.
+
+The test query was:
+
+> What cultural story contains ciila?
+
+Expected result:
+
+`STORY_003`
+
+Semantic retrieval alone:
+
+```text
+STORY_003 was not retrieved in Top-5.
+```
+
+Nexus Hybrid retrieval:
+
+```text
+STORY_003 was ranked 1st.
+```
+
+This demonstrates that a verified cross-resource relationship can help surface connected cultural evidence that semantic retrieval alone missed in this proof-of-concept query.
+
+### Retrieval Experiment Comparison
+
+The current retrieval experiments produced the following Mean Precision@5 results:
+
+| Retrieval Method                | Mean Precision@5 |
+| ------------------------------- | ---------------: |
+| Keyword Baseline                |       **16.67%** |
+| Semantic Retrieval              |       **12.00%** |
+| Resource-Aware Retrieval        |       **20.00%** |
+| Relationship-Aware Retrieval    |       **20.00%** |
+| Evidence-Aware Retrieval        |       **20.00%** |
+| Nexus Hybrid — Proof of Concept |       **20.00%** |
+
+Resource-aware retrieval improved the semantic baseline by **8 percentage points** on the current hard-query evaluation.
+
+Relationship-aware and evidence-aware retrieval did not produce additional Precision@5 improvement in the current evaluation.
+
+### Evidence and Traceability
+
+Evidence-aware retrieval preserved:
+
+- Source
+- Provenance
+- Evidence Location
+- Verification Status
+
+The experiment showed that evidence metadata is important for traceability, but metadata completeness alone should not be interpreted as semantic relevance.
+
+### Research Interpretation
+
+The results provide an initial proof of concept for the KambaNexus approach.
+
+The experiment demonstrates that:
+
+1. resources can be represented in a common Knowledge Layer;
+2. explicit relationships can connect different resource types;
+3. verified relationships can be represented as graph edges;
+4. graph traversal can expose connected evidence;
+5. Nexus Hybrid retrieval can surface a verified cultural story that semantic retrieval alone missed in the tested query.
+
+However, the results do not yet establish general superiority of Nexus retrieval.
+
+### Limitations
+
+The current experiment has several limitations:
+
+- The Knowledge Layer contains only 42 records.
+- Only one cross-resource relationship has been verified.
+- The evaluation query set is small.
+- The scoring weights are experimental.
+- Exact word matching may miss morphological or spelling variants.
+- The current relationship graph is still a proof of concept.
+
+Therefore, the current results should not be presented as a large-scale benchmark.
+
+### Artifacts Created
+
+The following artifacts were created:
+
+```text
+KambaNexus_Verified_Relationships.csv
+KambaNexus_Retrieval_Experiment_Summary.csv
+KambaNexus_Notebook05_Results.json
+05_relationship_and_evidence_retrieval.ipynb
+05_Relationship_Evidence_Retrieval.md
+```
+
+### Next Task
+
+The next major development stage is **Retrieval-Augmented Generation (RAG)**.
+
+The planned pipeline is:
+
+```text
+User Question
+      ↓
+Semantic Retrieval
+      ↓
+Nexus Relationship Expansion
+      ↓
+Evidence Selection
+      ↓
+Prompt Construction
+      ↓
+Language Model
+      ↓
+Grounded Answer
+      ↓
+Evidence / Source Trace
+```
+
+The objective is to generate answers grounded in retrieved Kambaatissa language and cultural evidence rather than relying only on the language model's internal knowledge.
+
+**Workflow:** Do → Test → Document → Commit → Next
