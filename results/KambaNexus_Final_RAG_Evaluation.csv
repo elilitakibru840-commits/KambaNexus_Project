@@ -1,0 +1,11 @@
+Question_ID,Expected_Knowledge_ID,Generated_Answer,Nexus_Evidence_Available,Top_Evidence_IDs,Retrieval_Hit@5,Answer_Correct,Grounded,Result_Type
+Q01,STORY_003,"Ciila appears in the story text, which describes...",True,"['STORY_003', 'WORD_WD_004', 'PROVERB_p019', 'PROVERB_p010', 'WORD_WD_009']",True,1,1,Success
+Q02,WORD_WD_004,"ciila means ""child"" according to the provided evidence.",True,"['STORY_003', 'WORD_WD_004', 'WORD_WD_008', 'WORD_WD_009', 'WORD_WD_015']",True,1,1,Success
+Q03,STORY_001,The cultural story discussing a hyena father and his children...,False,"['PROVERB_p012', 'WORD_WD_011', 'WORD_WD_004', 'PROVERB_p009', 'PROVERB_p010']",False,0,0,Retrieval Failure
+Q04,PROVERB_p011,There is no proverb directly related to butter...,False,"['WORD_WD_012', 'PROVERB_p011', 'PROVERB_p014', 'PROVERB_p007', 'PROVERB_p009']",True,0,0,Generation Failure
+Q05,PROVERB_p011,"The proverb ""The one that has plenty of butter...""",False,"['WORD_WD_012', 'PROVERB_p011', 'PROVERB_p014', 'PROVERB_p003', 'PROVERB_p007']",True,1,0,Grounding Issue
+Q06,WORD_WD_004,The resource containing information about children...,False,"['WORD_WD_004', 'PROVERB_p004', 'PROVERB_p018', 'PROVERB_p012', 'PROVERB_p013']",True,1,1,Success
+Q07,STORY_003,"The story ""Lamita Amaakkataa Lamessa Ciillataa...",True,"['STORY_003', 'PROVERB_p019', 'WORD_WD_004', 'WORD_WD_008', 'STORY_001']",True,1,1,Success
+Q08,STORY_001,The provided evidence does not contain any specific...,False,"['STORY_002', 'WORD_WD_011', 'PROVERB_p012', 'PROVERB_p013', 'STORY_003']",False,0,0,Retrieval Failure
+Q09,WORD_WD_014,"The word ""fooli"" does not appear in any of the...",False,"['WORD_WD_002', 'WORD_WD_014', 'WORD_WD_015', 'PROVERB_p017', 'WORD_WD_001']",True,0,0,Generation Failure
+Q10,STORY_003,The cultural story containing information about two women...,False,"['PROVERB_p019', 'WORD_WD_004', 'WORD_WD_014', 'PROVERB_p004', 'STORY_002']",False,0,0,Retrieval Failure

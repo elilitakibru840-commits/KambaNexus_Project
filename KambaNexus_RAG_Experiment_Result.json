@@ -1,0 +1,23 @@
+{
+    "Project": "KambaNexus",
+    "Experiment": "Semantic-Only RAG vs Nexus-Grounded RAG",
+    "Question": "What cultural story contains ciila?",
+    "Semantic_Only_RAG": {
+        "Answer": "The cultural story containing ciila is not explicitly mentioned in the provided evidence. The only related content found was a proverb about a woman remembering her child in June, which does not contain the term ciila. Therefore, based solely on the given evidence, it is impossible to determine what cultural story contains ciila.",
+        "Result": "Incorrect for this test case"
+    },
+    "Nexus_Grounded_RAG": {
+        "Answer": "The cultural story containing \"ciila\" (child) is titled \"Lamita Amaakkataa Lamessa Ciillataa.\"",
+        "Result": "Correct for this test case"
+    },
+    "Verified_Relationship": {
+        "Source_Entity": "ciila",
+        "Relation": "USED_IN",
+        "Target_ID": "STORY_003",
+        "Target_Entity": "Lamita Amaakkataa Lamessa Ciillataa",
+        "Verification_Status": "Verified from source text"
+    },
+    "Conclusion": "For this test case, semantic-only RAG did not identify the relevant cultural story, while Nexus-grounded RAG used the verified relationship to produce a supported answer.",
+    "Limitation": "This is a single test case on a small knowledge base and should not be interpreted as general evidence of superiority.",
+    "Date": "2026-09-04"
+}

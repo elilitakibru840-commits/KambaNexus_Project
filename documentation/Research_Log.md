@@ -1,4 +1,4 @@
-# KambaNexus Research Log
+﻿# KambaNexus Research Log
 
 ## Project Information
 
@@ -43,7 +43,7 @@ Set up the first Google Colab notebook for data loading and inspection.
 
 Continue verifying the source, structure, and quality of each collected resource before integrating it into the Knowledge Layer.
 
-## September 2, 2026 — Nexus Knowledge Layer Construction
+## September 2, 2026 â€” Nexus Knowledge Layer Construction
 
 ### Task
 
@@ -169,7 +169,7 @@ The keyword baseline will provide the first retrieval system against which seman
 
 ### Workflow
 
-**Do → Test → Document → Commit → Next**
+**Do â†’ Test â†’ Document â†’ Commit â†’ Next**
 
 # KambaNexus Research Log
 
@@ -249,9 +249,9 @@ This baseline will provide a simple retrieval method for comparison with the lat
 
 ### Development Workflow
 
-**Do → Test → Document → Commit → Next**
+**Do â†’ Test â†’ Document â†’ Commit â†’ Next**
 
-## September 3, 2026 — Keyword Retrieval Baseline Completed
+## September 3, 2026 â€” Keyword Retrieval Baseline Completed
 
 The keyword retrieval baseline experiment was completed and reproduced successfully in Google Colab using the KambaNexus Nexus Knowledge Layer.
 
@@ -323,9 +323,9 @@ The next experiment is semantic vector retrieval. A multilingual sentence-embedd
 
 The semantic retrieval experiment will use the same Knowledge Layer and, where possible, the same evaluation queries to enable a fair comparison.
 
-**Workflow:** Do → Test → Document → Commit → Next
+**Workflow:** Do â†’ Test â†’ Document â†’ Commit â†’ Next
 
-## September 4, 2026 — Relationship, Evidence, and Nexus Retrieval
+## September 4, 2026 â€” Relationship, Evidence, and Nexus Retrieval
 
 ### Task
 
@@ -357,7 +357,7 @@ One candidate cross-resource relationship was identified:
 ```text
 WORD_WD_004
 ciila
-        ↓
+        â†“
 STORY_003
 Lamita Amaakkataa Lamessa Ciillataa
 ```
@@ -458,7 +458,7 @@ The current retrieval experiments produced the following Mean Precision@5 result
 | Resource-Aware Retrieval        |       **20.00%** |
 | Relationship-Aware Retrieval    |       **20.00%** |
 | Evidence-Aware Retrieval        |       **20.00%** |
-| Nexus Hybrid — Proof of Concept |       **20.00%** |
+| Nexus Hybrid â€” Proof of Concept |       **20.00%** |
 
 Resource-aware retrieval improved the semantic baseline by **8 percentage points** on the current hard-query evaluation.
 
@@ -522,27 +522,27 @@ The planned pipeline is:
 
 ```text
 User Question
-      ↓
+      â†“
 Semantic Retrieval
-      ↓
+      â†“
 Nexus Relationship Expansion
-      ↓
+      â†“
 Evidence Selection
-      ↓
+      â†“
 Prompt Construction
-      ↓
+      â†“
 Language Model
-      ↓
+      â†“
 Grounded Answer
-      ↓
+      â†“
 Evidence / Source Trace
 ```
 
 The objective is to generate answers grounded in retrieved Kambaatissa language and cultural evidence rather than relying only on the language model's internal knowledge.
 
-**Workflow:** Do → Test → Document → Commit → Next
+**Workflow:** Do â†’ Test â†’ Document â†’ Commit â†’ Next
 
-## September 4, 2026 — Evidence-Grounded RAG Experiment
+## September 4, 2026 â€” Evidence-Grounded RAG Experiment
 
 ### Objective
 Evaluate whether KambaNexus verified relationships can improve
@@ -583,3 +583,91 @@ general superiority of Nexus-grounded RAG over semantic-only RAG.
 
 ### Artifact
 KambaNexus_RAG_Experiment_Result.json
+
+
+## September 5, 2026 Ã¢â‚¬â€ Final Evidence-Grounded RAG Evaluation
+
+### Objective
+
+Evaluate the complete KambaNexus evidence-grounded RAG pipeline using
+semantic retrieval, verified Nexus relationships, hybrid evidence
+ranking, and language-model generation.
+
+### Evaluation Set
+
+A 10-question proof-of-concept evaluation set was used.
+
+The questions covered Kambaatissa vocabulary, cultural stories,
+proverbs, and cross-resource evidence.
+
+### Final Results
+
+| Metric | Result |
+|---|---:|
+| Evaluation Questions | 10 |
+| Hybrid Retrieval Recall@5 | 70% |
+| Answer Correctness | 50% |
+| Grounding Rate | 40% |
+| Successful Answers | 4/10 |
+| Retrieval Failures | 3/10 |
+| Generation Failures | 2/10 |
+| Grounding Issues | 1/10 |
+
+### Retrieval Comparison
+
+Semantic-only retrieval achieved 60% Recall@5 on the 10-question
+evaluation set.
+
+Corrected Nexus Hybrid Retrieval achieved 70% Recall@5.
+
+This represents a 10 percentage-point improvement on this small
+proof-of-concept evaluation set.
+
+### Error Analysis
+
+Three questions failed because the expected evidence was not retrieved.
+
+Two questions retrieved the expected evidence but the generation model
+produced incorrect answers.
+
+One question produced a correct answer but was not sufficiently
+supported by the retrieved evidence.
+
+Four questions were successfully answered with relevant evidence and
+acceptable grounding.
+
+### Research Finding
+
+The experiment demonstrates that verified Nexus relationships can
+provide additional evidence for questions that semantic retrieval
+alone may miss.
+
+However, the generation component remains a limitation of the current
+MVP. The small Qwen2.5-1.5B-Instruct model did not consistently follow
+the retrieved evidence.
+
+### Limitations
+
+The evaluation contains only 10 questions and uses a small knowledge
+base.
+
+The hybrid ranking uses a manually selected experimental priority
+weight for verified Nexus evidence. The weight was not learned or
+optimized.
+
+Therefore, the results should be interpreted as proof-of-concept
+findings rather than general performance claims.
+
+### Artifacts
+
+- KambaNexus_Final_RAG_Evaluation.csv
+- KambaNexus_Final_RAG_Evaluation.json
+- KambaNexus_Notebook06_Documentation.md
+
+### Next Step
+
+Review the complete project documentation, verify the repository
+changes, commit the final Notebook 06 artifacts, and push them to
+GitHub.
+
+
