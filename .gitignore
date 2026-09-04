@@ -219,3 +219,6 @@ __marimo__/
 # KambaNexus source and generated data
 data/*.xlsx
 data/*.csv
+# KambaNexus source and generated data
+# Keep local until source permissions and publication status are verified
+data/
