@@ -1,3 +1,4 @@
+
 Question_ID,Expected_Knowledge_ID,Generated_Answer,Nexus_Evidence_Available,Top_Evidence_IDs,Retrieval_Hit@5,Answer_Correct,Grounded,Result_Type
 Q01,STORY_003,"Ciila appears in the story text, which describes...",True,"['STORY_003', 'WORD_WD_004', 'PROVERB_p019', 'PROVERB_p010', 'WORD_WD_009']",True,1,1,Success
 Q02,WORD_WD_004,"ciila means ""child"" according to the provided evidence.",True,"['STORY_003', 'WORD_WD_004', 'WORD_WD_008', 'WORD_WD_009', 'WORD_WD_015']",True,1,1,Success
